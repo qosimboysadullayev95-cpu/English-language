@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroToFluent — Ingliz tilini 0 dan o'rganish platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">Z0</div>
+        <div>
+          <div class="brand-name">ZeroToFluent</div>
+          <div class="brand-sub">0 dan A1 gacha</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Asosiy bo'limlar">
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-label">Bosh sahifa</span>
+        </button>
+        <button class="nav-item" data-tab="course">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-label">Boshlang'ich kurs</span>
+        </button>
+        <button class="nav-item" data-tab="dialogs">
+          <span class="nav-icon">💬</span>
+          <span class="nav-label">Kundalik dialoglar</span>
+        </button>
+        <button class="nav-item" data-tab="vocabulary">
+          <span class="nav-icon">🗂️</span>
+          <span class="nav-label">Rasmli lug'at</span>
+        </button>
+        <button class="nav-item" data-tab="ai">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-label">AI Ustoz</span>
+          <span class="nav-badge">AI</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Kunlik maqsad</div>
+        <div class="daily-progress-row">
+          <span id="dailyXpText">0 / 50 XP</span>
+          <span id="dailyPercentText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="dailyProgressFill" style="width: 0%"></div>
+        </div>
+        <p class="sidebar-hint">Har kuni kamida 10 daqiqa mashq qiling!</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Stats Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Bosh sahifa</h1>
+            <p class="page-subtitle" id="pageSubtitle">Ingliz tilini 0 dan bosqichma-bosqich o'rganamiz</p>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-pill" title="Uzluksiz kunlar">
+            <span>🔥</span>
+            <strong id="streakValue">1 kun</strong>
+          </div>
+          <div class="stat-pill" title="Yig'ilgan tajriba ballari">
+            <span>⭐</span>
+            <strong id="xpValue">0 XP</strong>
+          </div>
+          <div class="stat-pill" title="Yodlangan so'zlar">
+            <span>📚</span>
+            <strong id="masteredWordsValue">0 so'z</strong>
+          </div>
+          <button class="btn-icon-outline" id="slowSpeechToggle" title="Sekin talaffuz rejimi">
+            🐢 <span id="speechRateLabel">Oddiy</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Panels -->
+      <main class="content-container">
+        <!-- 1. DASHBOARD -->
+        <section class="tab-panel active" id="tab-dashboard">
+          <div class="hero-banner">
+            <div class="hero-text">
+              <span class="hero-badge">A0 → A1 To'liq dastur</span>
+              <h2>Ingliz tilini 0 dan oson va qiziqarli o'rganing!</h2>
+              <p>
+                Alifbo va tovushlardan boshlab, so'z yodlash, gap tuzish, hayotiy dialoglar va shaxsiy AI ustoz bilan suhbatlashish — barchasi bitta joyda.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="course">Darsni boshlash →</button>
+                <button class="btn btn-secondary" data-goto="ai">🤖 AI Ustoz bilan gaplashish</button>
+              </div>
+            </div>
+            <div class="hero-progress-box">
+              <div class="hero-level-tag" id="userLevelTag">Daraja: Boshlang'ich (A0)</div>
+              <div class="hero-big-stat" id="courseCompletionBig">0%</div>
+              <div class="hero-stat-desc">Kurs o'zlashtirilishi</div>
+              <div class="progress-track light">
+                <div class="progress-fill accent" id="courseProgressFill" style="width: 0%"></div>
+              </div>
+              <div class="hero-mini-stats">
+                <span id="lessonsDoneStat">0 / 4 dars</span>
+                <span id="dialogsDoneStat">0 / 5 dialog</span>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-heading">4 ta asosiy bo'lim</h3>
+          <div class="module-cards-grid">
+            <article class="module-card" data-goto="course">
+              <div class="module-icon blue">🎓</div>
+              <h4>1. To'liq boshlang'ich kurs</h4>
+              <p>26 ta harf, o'qish qoidalari (Phonics), sodda grammatika, gap tuzish konstruktori va testlar.</p>
+              <span class="module-link">Kursga o'tish →</span>
+            </article>
+            <article class="module-card" data-goto="dialogs">
+              <div class="module-icon green">💬</div>
+              <h4>2. Kundalik dialoglar</h4>
+              <p>Tanishuv, kafe, do'kon, yo'l so'rash va mehmonxona mavzularida audio dialoglar va rol o'ynash.</p>
+              <span class="module-link">Dialoglarni ko'rish →</span>
+            </article>
+            <article class="module-card" data-goto="vocabulary">
+              <div class="module-icon amber">🗂️</div>
+              <h4>3. Rasmli lug'at va Fleshkartalar</h4>
+              <p>Kategoriyalar bo'yicha rasmli so'zlar, talaffuz, aylanuvchi fleshkartalar va rasmli test.</p>
+              <span class="module-link">So'zlarni yodlash →</span>
+            </article>
+            <article class="module-card" data-goto="ai">
+              <div class="module-icon purple">🤖</div>
+              <h4>4. Sun'iy Intellekt Ustoz</h4>
+              <p>Ingliz tilida muloqot qiling, xatolaringizni tekshirtiring va o'zbek tilida tushuntirish oling.</p>
+              <span class="module-link">AI bilan mashq →</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. COURSE MODULE -->
+        <section class="tab-panel" id="tab-course">
+          <div class="subtabs">
+            <button class="subtab-btn active" data-course-view="alphabet">🔤 Alifbo va Tovushlar</button>
+            <button class="subtab-btn" data-course-view="lessons">🗺️ Darslar va Mashqlar</button>
+          </div>
+
+          <!-- Alphabet & Phonics -->
+          <div class="course-view active" id="course-view-alphabet">
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h3>Ingliz alifbosi (26 ta harf)</h3>
+                  <p class="muted">Har bir harf ustiga bosing — nomini va so'zdagi talaffuzini eshitasiz.</p>
+                </div>
+                <button class="btn btn-outline btn-sm" id="playAllAlphabetBtn">🔊 Barchasini ketma-ket tinglash</button>
+              </div>
+              <div class="alphabet-grid" id="alphabetGrid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header-row">
+                <div>
+                  <h3>Muhim tovush birikmalari (Phonics)</h3>
+                  <p class="muted">0 dan o'qishni o'rganishda eng kerakli harf birikmalari.</p>
+                </div>
+              </div>
+              <div class="phonics-grid" id="phonicsGrid"></div>
+            </div>
+          </div>
+
+          <!-- Lessons & Interactive Builder / Quizzes -->
+          <div class="course-view" id="course-view-lessons">
+            <div class="lessons-layout">
+              <div class="lessons-sidebar" id="lessonsList"></div>
+              <div class="lesson-workspace card" id="lessonWorkspace"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. DIALOGS MODULE -->
+        <section class="tab-panel" id="tab-dialogs">
+          <div class="dialogs-layout">
+            <div class="dialogs-list" id="dialogsList"></div>
+            <div class="dialog-stage card" id="dialogStage"></div>
+          </div>
+        </section>
+
+        <!-- 4. VOCABULARY & FLASHCARDS MODULE -->
+        <section class="tab-panel" id="tab-vocabulary">
+          <div class="vocab-toolbar">
+            <div class="subtabs">
+              <button class="subtab-btn active" data-vocab-mode="grid">🖼️ Rasmli lug'at</button>
+              <button class="subtab-btn" data-vocab-mode="flashcards">🃏 Fleshkartalar</button>
+              <button class="subtab-btn" data-vocab-mode="quiz">⚡ Tezkor test</button>
+            </div>
+            <div class="vocab-filters">
+              <select id="vocabCategorySelect" class="select-input" aria-label="Kategoriya tanlash"></select>
+              <input type="search" id="vocabSearchInput" class="text-input" placeholder="So'z qidirish..." />
+            </div>
+          </div>
+
+          <div class="vocab-mode-panel active" id="vocab-mode-grid">
+            <div class="vocab-grid" id="vocabGrid"></div>
+          </div>
+
+          <div class="vocab-mode-panel" id="vocab-mode-flashcards">
+            <div class="flashcard-stage" id="flashcardStage"></div>
+          </div>
+
+          <div class="vocab-mode-panel" id="vocab-mode-quiz">
+            <div class="card quiz-stage" id="vocabQuizStage"></div>
+          </div>
+        </section>
+
+        <!-- 5. AI TUTOR MODULE -->
+        <section class="tab-panel" id="tab-ai">
+          <div class="ai-layout">
+            <aside class="ai-sidebar card">
+              <h3>🤖 Nova AI Ustoz</h3>
+              <p class="muted">Ingliz tilini 0 dan mashq qilish uchun shaxsiy sun'iy intellekt yordamchingiz.</p>
+
+              <div class="ai-section">
+                <label class="ai-label" for="aiScenarioSelect">Suhbat mavzusi:</label>
+                <select id="aiScenarioSelect" class="select-input full">
+                  <option value="free">Erkin suhbat va savol-javob</option>
+                  <option value="intro">Tanishuv (Introduce yourself)</option>
+                  <option value="cafe">Kafeda buyurtma (At a café)</option>
+                  <option value="shop">Do'konda xarid (Shopping)</option>
+                  <option value="grammar">Xatolarni tekshirish (Grammar check)</option>
+                </select>
+              </div>
+
+              <div class="ai-section">
+                <div class="ai-label">Tezkor buyruqlar:</div>
+                <div class="quick-prompts">
+                  <button class="chip-btn" data-ai-prompt="Menga 0 dan boshlang'ich inglizcha savol ber">💬 Savol ber</button>
+                  <button class="chip-btn" data-ai-prompt="Tekshir: I is a student and I likes apples">✅ Xatoni tekshir</button>
+                  <button class="chip-btn" data-ai-prompt="Tarjima qil: Men choy ichishni xohlayman">🔄 Tarjima qil</button>
+                  <button class="chip-btn" data-ai-prompt="Menga 3 ta yangi kundalik so'z o'rgat">✨ Yangi so'zlar</button>
+                </div>
+              </div>
+
+              <div class="ai-section">
+                <label class="toggle-row">
+                  <input type="checkbox" id="aiAutoSpeakToggle" checked />
+                  <span>AI javoblarini ovozda o'qish</span>
+                </label>
+              </div>
+
+              <details class="ai-api-details">
+                <summary>⚙️ Tashqi API ulash (ixtiyoriy)</summary>
+                <p class="muted small">
+                  Saytning o'zida kalitsiz ishlaydigan aqlli AI ustoz mavjud. Agar xohlasangiz, OpenAI API kalitini kiritib yanada keng suhbatni yoqishingiz mumkin (kalit faqat brauzeringizda saqlanadi).
+                </p>
+                <input type="password" id="openaiKeyInput" class="text-input full" placeholder="sk-... (ixtiyoriy)" />
+                <div class="api-btn-row">
+                  <button class="btn btn-sm btn-primary" id="saveApiKeyBtn">Saqlash</button>
+                  <button class="btn btn-sm btn-outline" id="clearApiKeyBtn">Tozalash</button>
+                </div>
+                <div class="muted small" id="apiStatusText">Rejim: Ichki Aqlli Ustoz (Bepul)</div>
+              </details>
+            </aside>
+
+            <div class="ai-chat-card card">
+              <div class="ai-chat-header">
+                <div class="ai-avatar">🤖</div>
+                <div>
+                  <div class="ai-title">Nova AI — Ingliz tili ustozi</div>
+                  <div class="ai-subtitle" id="aiModeSubtitle">Ichki Aqlli Ustoz faol • O'zbek va Ingliz tillarida yordam beradi</div>
+                </div>
+                <button class="btn btn-sm btn-outline" id="resetChatBtn">🔄 Yangi suhbat</button>
+              </div>
+
+              <div class="ai-messages" id="aiMessages"></div>
+
+              <form class="ai-input-bar" id="aiChatForm">
+                <button type="button" class="btn-icon-outline" id="voiceInputBtn" title="Ovoz bilan gapirish">🎤</button>
+                <input
+                  type="text"
+                  id="aiUserInput"
+                  class="text-input flex-1"
+                  placeholder="Inglizcha yozing (masalan: Hello, my name is Ali) yoki o'zbekcha so'rang..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary">Yuborish</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="speech.js"></script>
+  <script src="ai-tutor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
